@@ -54,6 +54,16 @@ A terminal runs whatever you type in it, as you, with everything you can do, in 
 
 - Lerd 1.40 or newer
 
+## Development
+
+```bash
+npm install
+npm run vendor
+lerd plugin install .
+```
+
+The terminal is drawn by [xterm.js](https://github.com/xtermjs/xterm.js) and its fit addon, at the versions `package.json` pins. `ui/vendor/` holds their published builds as npm ships them, copied by `npm run vendor`, so they can be checked against the hashes in `package-lock.json`.
+
 ## License
 
 MIT, and xterm.js under its own MIT license in `ui/vendor/LICENSE-xterm`.
