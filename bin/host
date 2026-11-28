@@ -1,5 +1,8 @@
 #!/bin/sh
 # lerd-ui runs as a service, which may not carry SHELL; the user's login shell
-# comes from the passwd database then.
-sh_path=${SHELL:-$(getent passwd "$(id -un)" 2>/dev/null | cut -d: -f7)}
+# then comes from the passwd database, or on macOS, which has no getent, dscl.
+user=$(id -un)
+sh_path=$SHELL
+[ -n "$sh_path" ] || sh_path=$(getent passwd "$user" 2>/dev/null | cut -d: -f7)
+[ -n "$sh_path" ] || sh_path=$(dscl . -read "/Users/$user" UserShell 2>/dev/null | awk '{print $2}')
 exec "${sh_path:-/bin/sh}" -l
