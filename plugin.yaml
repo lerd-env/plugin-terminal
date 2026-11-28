@@ -1,0 +1,21 @@
+api_version: 1
+name: terminal
+lerd: ">=1.40"
+version: 0.1.0
+description: A terminal on every site's tab, in its PHP container or on the host
+docs: DOCS.md
+icon: icon.svg
+screenshots: [docs/terminal.png, docs/maximized.png]
+
+# Both run anything as you, so lerd keeps terminals off remote dashboards and
+# site pages whether or not they say loopback_only.
+api:
+  - {path: container, run: bin/container, pty: true}
+  - {path: host, run: bin/host, pty: true}
+  - {path: info, run: bin/info, loopback_only: true}
+  - {path: settings, methods: [GET, POST], run: bin/settings, loopback_only: true}
+
+ui:
+  site_tab:
+    title: Terminal
+    entry: ui/site.html

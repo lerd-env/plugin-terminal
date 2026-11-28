@@ -1,0 +1,8 @@
+#!/bin/sh
+# Who each kind of shell runs as and where, for the session list: the
+# container's hostname is the host's, so its PHP version names it instead.
+dir=$(pwd)
+case $dir in "$HOME"/*) dir="~${dir#"$HOME"}" ;; esac
+dir=$(printf %s "$dir" | sed 's/[\\"]/\\&/g')
+container=$("$LERD_BIN" php -r 'echo trim((string) shell_exec("id -un")), "@php", PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null)
+printf '{"container":"%s","host":"%s@%s","dir":"%s"}\n' "${container:-root@php}" "$(id -un)" "$(hostname -s)" "$dir"

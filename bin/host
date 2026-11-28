@@ -1,0 +1,5 @@
+#!/bin/sh
+# lerd-ui runs as a service, which may not carry SHELL; the user's login shell
+# comes from the passwd database then.
+sh_path=${SHELL:-$(getent passwd "$(id -un)" 2>/dev/null | cut -d: -f7)}
+exec "${sh_path:-/bin/sh}" -l

@@ -1,0 +1,4 @@
+#!/bin/sh
+# lerd shell picks the site's PHP container from the folder it runs in, which
+# lerd sets to the site's checkout, or the worktree's.
+exec "$LERD_BIN" shell

@@ -1,0 +1,9 @@
+#!/bin/sh
+# The page's settings, such as its text size, kept in the plugin's data
+# folder: a sandboxed page has no storage of its own.
+f="$LERD_PLUGIN_DATA/settings.json"
+if [ "$LERD_METHOD" = POST ]; then
+	body=$(cat)
+	case $body in \{*\}) printf '%s\n' "$body" >"$f" ;; *) echo "settings must be a JSON object" >&2; exit 1 ;; esac
+fi
+cat "$f" 2>/dev/null || echo '{}'

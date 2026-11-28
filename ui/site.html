@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Terminal</title>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <style>
+    /* Layout only, the way db-browser lays out its tab: lerd draws the card,
+       buttons, pills and tabs. */
+    html, body { height: 100%; }
+    [hidden] { display: none !important; }
+    body { display: flex; flex-direction: column; box-sizing: border-box; margin: 0; padding: 0; }
+    .browser { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 0; }
+    /* A Konsole-like bar: flat cells edge to edge, the open tab in the
+       terminal's own colour so it runs into the screen below. */
+    .bar { display: flex; align-items: stretch; height: 34px; flex: none; background: var(--lerd-surface-hover); border-bottom: 1px solid var(--lerd-line); }
+    .bar button { height: 100%; border: 0; border-radius: 0; background: none; color: var(--lerd-text-muted); padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; }
+    .bar button:hover:not(:disabled) { background: none; color: var(--lerd-text); }
+    .bar svg { width: 15px; height: 15px; flex: none; }
+    .bar .cell { border-right: 1px solid var(--lerd-line); }
+    .bar .end { border-left: 1px solid var(--lerd-line); border-right: 0; }
+    .tabs { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .tab { display: flex; align-items: stretch; flex: 0 1 220px; min-width: 110px; border-right: 1px solid var(--lerd-line); }
+    .tab > .name { flex: 1; min-width: 0; padding-right: 2px; justify-content: flex-start; }
+    .tab > .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tab > .x { padding: 0 8px; opacity: 0; }
+    .tab:hover > .x, .tab.on > .x { opacity: .7; }
+    .tab > .x:hover { opacity: 1; }
+    .tab.on { background: var(--term-bg, var(--lerd-card)); margin-bottom: -1px; }
+    .tab.on > .name { color: var(--lerd-text); }
+    .tab.exited > .name span { opacity: .55; text-decoration: line-through; }
+    .fill { flex: 1; }
+    .toggle button[aria-pressed="true"] { color: var(--lerd-text); background: var(--term-bg, var(--lerd-card)); }
+    #size { min-width: 34px; justify-content: center; font-variant-numeric: tabular-nums; cursor: default; }
+    .terms { flex: 1; min-height: 0; position: relative; background: var(--term-bg, var(--lerd-card)); }
+    .terms > div { position: absolute; inset: 8px 4px 4px 12px; }
+    .lerd-empty { padding: 24px; }
+  </style>
+</head>
+<body>
+  <div class="lerd-card flush browser">
+    <div class="bar">
+      <button type="button" id="add" class="cell" title="New tab (in the kind the switch shows)" aria-label="New tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div id="tabs" class="tabs" role="tablist" aria-label="Terminals"></div>
+      <div class="toggle end" role="group" aria-label="Where the shell runs" style="display:flex">
+        <button type="button" data-kind="container" aria-pressed="true" title="The site's PHP container">Container</button>
+        <button type="button" data-kind="host" aria-pressed="false" title="This machine, in the site's folder">Host</button>
+      </div>
+      <button type="button" id="smaller" class="end" title="Smaller text (Ctrl+-)" aria-label="Smaller text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 9 6l5 12M5.6 14h6.8"/><path d="M16 12h6"/></svg></button>
+      <button type="button" id="size" class="end" title="Text size, Ctrl+0 resets it" tabindex="-1"></button>
+      <button type="button" id="larger" class="end" title="Larger text (Ctrl+=)" aria-label="Larger text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 9 6l5 12M5.6 14h6.8"/><path d="M16 12h6M19 9v6"/></svg></button>
+      <button type="button" id="clear" class="end" title="Clear the screen" aria-label="Clear the screen" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button>
+      <button type="button" id="restart" class="end" title="Restart this shell" aria-label="Restart this shell" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button type="button" id="maximize" class="end" title="Maximize" aria-label="Maximize" aria-pressed="false"><span class="grow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="shrink" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span></button>
+    </div>
+    <div id="terms" class="terms">
+      <div id="empty" class="lerd-empty"><strong>No terminal open</strong><span class="lerd-muted">Press + to open one.</span></div>
+    </div>
+  </div>
+  <script src="lerd.js"></script>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>
