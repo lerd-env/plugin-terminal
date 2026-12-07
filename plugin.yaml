@@ -1,11 +1,11 @@
 api_version: 1
 name: terminal
 lerd: ">=1.40"
-version: 0.1.0
+version: 0.1.1
 description: A terminal on every site's tab, in its PHP container or on the host
 docs: DOCS.md
 icon: icon.svg
-screenshots: [docs/terminal.png, docs/maximized.png]
+screenshots: [docs/hero.png, docs/terminal.png, docs/maximized.png]
 
 # Both run anything as you, so lerd keeps terminals off remote dashboards and
 # site pages whether or not they say loopback_only.
