@@ -1,7 +1,7 @@
 api_version: 1
 name: terminal
 lerd: ">=1.40"
-version: 0.1.1
+version: 0.1.2
 description: A terminal on every site's tab, in its PHP container or on the host
 docs: DOCS.md
 icon: icon.svg

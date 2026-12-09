@@ -31,7 +31,13 @@ let kind = 'container';
 const sessions = [];
 let current = null;
 let who = { container: 'root@php', host: 'shell', dir: '' };
-const ready = lerd.api('info?' + query).then((w) => (who = typeof w === 'string' ? JSON.parse(w) : w)).catch(() => {});
+const ready = lerd.api('info?' + query).then((w) => {
+  who = typeof w === 'string' ? JSON.parse(w) : w;
+  if (who.container) return;
+  // PHP runs on this machine, so there is no container to switch to.
+  document.querySelector('.toggle').hidden = true;
+  $('add').title = 'New tab';
+}).catch(() => {});
 
 // Text size, kept through the plugin's settings endpoint for every site.
 const SIZE = { min: 9, max: 28, base: 13 };
@@ -99,6 +105,7 @@ function labelFor(kind, self) {
 
 async function open(kind, session) {
   await Promise.all([ready, settled]);
+  if (!who.container) kind = 'host';
   const el = document.createElement('div');
   terms.appendChild(el);
   const term = new Terminal({ fontFamily: 'ui-monospace, "JetBrains Mono", Menlo, monospace', fontSize: size, cursorBlink: true, theme: theme() });
@@ -262,7 +269,8 @@ $('maximize').addEventListener('click', async () => {
 // Picks up the shells lerd kept for this site, oldest first, or opens one.
 (async () => {
   const kept = [];
-  for (const k of Object.keys(KIND)) {
+  await ready;
+  for (const k of Object.keys(KIND).filter((k) => who[k])) {
     try {
       const list = JSON.parse(await lerd.api(k + '?' + query));
       for (const t of list) kept.push({ kind: k, ...t });

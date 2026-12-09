@@ -8,6 +8,8 @@ The bar across the top holds the tabs. **+** on the left opens another terminal,
 
 The **Container | Host** switch on the right says where the open tab runs. Flipping it closes that tab's shell and starts one on the other side, and **+** opens new tabs on the side it shows. **Host** is your own login shell on this machine, in the site's folder, with all your tools and settings.
 
+On a Mac with Lerd's [native runtime](https://lerd.sh/features/native-runtime), PHP runs on the Mac itself and the site has no container to open. The tab then opens your login shell and leaves the switch out. A site that still has a PHP container of its own, such as a FrankenPHP one, keeps both.
+
 **A−** and **A+** change the text size, as do Ctrl+- and Ctrl+=, and Ctrl+0 goes back to the default; the size is kept for every site. The eraser clears the screen, and the arrow starts the open tab's shell again. The last button maximizes the terminal over the whole dashboard and brings it back; Escape stays with the shell, so programs like vim keep it.
 
 A tab you have typed in keeps running when you leave the Terminal tab, switch site or reload the dashboard, and comes back with its recent output when you return. A tab you opened and never typed in is dropped when you leave. Every terminal ends a few seconds after the last dashboard window closes, and when its shell exits the tab says so and starts a new one on the next key you press.

@@ -25,7 +25,7 @@ lerd plugin install terminal
 Open a site in the dashboard and pick the **Terminal** tab. It opens a shell in the site's PHP container straight away.
 
 - **Tabs:** **+** opens another terminal, **×** or a middle-click closes one, and Shift+Left and Shift+Right move between them. Double-click the empty end of the bar for a new tab.
-- **Container or host:** the **Container | Host** switch says where the open tab runs. Flipping it moves that tab to the other side, and **+** opens new tabs on whichever side it shows.
+- **Container or host:** the **Container | Host** switch says where the open tab runs. Flipping it moves that tab to the other side, and **+** opens new tabs on whichever side it shows. On a Mac with Lerd's native runtime there is no container, so the tab opens on the host and the switch is left out.
 - **Text size:** **A−** and **A+**, or Ctrl+- and Ctrl+=, with Ctrl+0 to go back to the default. The size is kept for every site.
 - **Clear and restart:** the eraser clears the screen, the arrow starts the tab's shell again.
 - **Maximize:** the last button makes the terminal cover the whole dashboard, and brings it back.
@@ -60,6 +60,7 @@ A terminal runs whatever you type in it, as you, with everything you can do, in 
 npm install
 npm run vendor
 lerd plugin install .
+sh test/info.sh
 ```
 
 The terminal is drawn by [xterm.js](https://github.com/xtermjs/xterm.js) and its fit addon, at the versions `package.json` pins. `ui/vendor/` holds their published builds as npm ships them, copied by `npm run vendor`, so they can be checked against the hashes in `package-lock.json`.
