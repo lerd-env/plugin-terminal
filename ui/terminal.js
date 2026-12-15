@@ -5,7 +5,8 @@ const $ = (id) => document.getElementById(id);
 const list = $('tabs');
 const toggle = document.querySelectorAll('.toggle button');
 const terms = $('terms');
-const query = 'site=' + encodeURIComponent(lerd.context.site) + '&branch=' + encodeURIComponent(lerd.context.branch);
+const query = 'site=' + encodeURIComponent(lerd.context.site) + '&branch=' + encodeURIComponent(lerd.context.branch)
+  + '&instance=' + encodeURIComponent(lerd.context.instance);
 const KIND = { container: 'Container', host: 'Host' };
 // Each tab carries its kind's icon, as VS Code's terminal tabs do: a box for
 // the container, a screen for this machine.
