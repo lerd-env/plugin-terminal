@@ -45,6 +45,7 @@ A **Terminal** tab on each site, and four API endpoints the tab calls, all answe
 - Opens the host shell as your login shell in the same folder.
 - Names each tab after who the shell runs as: `root@php8.5` for the container, which shares this machine's hostname and so is named by its PHP version, and your user and host for this machine.
 - Draws the terminal with [xterm.js](https://xtermjs.org), shipped in the plugin, in the dashboard's own colours, light or dark.
+- Ships the icons of [Nerd Fonts](https://www.nerdfonts.com), so prompts such as starship's show them without a font to install.
 
 ## What it reads, changes and sends
 
@@ -59,12 +60,14 @@ A terminal runs whatever you type in it, as you, with everything you can do, in 
 ```bash
 npm install
 npm run vendor
+npm run symbols
 lerd plugin install .
-sh test/info.sh
+npx playwright install chromium
+npm test
 ```
 
-The terminal is drawn by [xterm.js](https://github.com/xtermjs/xterm.js) and its fit addon, at the versions `package.json` pins. `ui/vendor/` holds their published builds as npm ships them, copied by `npm run vendor`, so they can be checked against the hashes in `package-lock.json`.
+The terminal is drawn by [xterm.js](https://github.com/xtermjs/xterm.js) and its fit and unicode11 addons, at the versions `package.json` pins. `ui/vendor/` holds their published builds as npm ships them, copied by `npm run vendor`, so they can be checked against the hashes in `package-lock.json`. `ui/vendor/symbols.css` is the Nerd Fonts symbols font, built by `npm run symbols` from the release and checksum pinned in `scripts/symbols.sh`; that step needs `pyftsubset` from fonttools and is only for changing the font.
 
 ## License
 
-MIT, and xterm.js under its own MIT license in `ui/vendor/LICENSE-xterm`.
+MIT, and xterm.js under its own MIT license in `ui/vendor/LICENSE-xterm`. The Nerd Fonts icons are under the licenses in `ui/vendor/LICENSE-symbols`.
