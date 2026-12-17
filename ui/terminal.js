@@ -29,6 +29,12 @@ function icon(kind) {
 // The kind + opens; the current tab's own kind whenever there is one.
 let kind = 'container';
 
+// Prompts such as starship's draw icons few machines have a font for, so the
+// plugin ships one. It covers only those icons; text uses the fonts after it.
+const FONT = '"Lerd Symbols", ui-monospace, "JetBrains Mono", Menlo, monospace';
+// xterm measures a character once, so the icons must be in before it draws any.
+const drawn = document.fonts.load('13px "Lerd Symbols"', '\uE0A0\uE718').catch(() => {});
+
 const sessions = [];
 let current = null;
 let who = { container: 'root@php', host: 'shell', dir: '' };
@@ -105,13 +111,17 @@ function labelFor(kind, self) {
 }
 
 async function open(kind, session) {
-  await Promise.all([ready, settled]);
+  await Promise.all([ready, settled, drawn]);
   if (!who.container) kind = 'host';
   const el = document.createElement('div');
   terms.appendChild(el);
-  const term = new Terminal({ fontFamily: 'ui-monospace, "JetBrains Mono", Menlo, monospace', fontSize: size, cursorBlink: true, theme: theme() });
+  const term = new Terminal({ allowProposedApi: true, fontFamily: FONT, fontSize: size, cursorBlink: true, theme: theme() });
   const fit = new FitAddon.FitAddon();
   term.loadAddon(fit);
+  // Shells count an emoji as two cells; xterm's own older table says one, and
+  // the text after it lands on top. The unicode API is behind allowProposedApi.
+  term.loadAddon(new Unicode11Addon.Unicode11Addon());
+  term.unicode.activeVersion = '11';
   term.attachCustomKeyEventHandler(keys);
   term.open(el);
   const s = { kind, session, label: labelFor(kind, null), title: '', term, fit, el, port: null, row: null };
