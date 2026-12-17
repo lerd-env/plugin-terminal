@@ -2,7 +2,7 @@
 
 ![The Terminal tab](docs/terminal.png)
 
-Adds a **Terminal** tab to every site. It opens with a shell in the site's PHP container, in the site's folder, the same shell `lerd shell` opens: the site's PHP version, composer, its extensions and lerd's zsh prompt. On a worktree's tab the shell starts in the worktree's folder.
+Adds a **Terminal** tab to every site. It opens with a shell in the site's PHP container, in the site's folder, the same shell `lerd shell` opens: the site's PHP version, composer, its extensions and lerd's zsh prompt. On a worktree's tab the shell starts in the worktree's folder. With an instance picked, both shells run as that instance, so a migration typed there reaches its database (from lerd 2.1), and each instance keeps its own terminals.
 
 The bar across the top holds the tabs. **+** on the left opens another terminal, **×** on a tab or a middle-click on it closes it, and double-clicking the empty end of the bar opens one too. Shift+Left and Shift+Right move to the tab beside the open one. Each tab is named after who its shell runs as, `root@php8.5` in the container and your user and host on this machine, and hovering it shows the folder.
 
